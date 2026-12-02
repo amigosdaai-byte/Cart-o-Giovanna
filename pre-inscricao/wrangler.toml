@@ -1,0 +1,64 @@
+# Projeto isolado: não altera nenhum Worker ou banco existente na conta.
+name = "pre-inscricao-ministracoes"
+main = "worker/src/index.ts"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[triggers]
+crons = ["17 * * * *"]  # de hora em hora; a frequência real da sincronização é configurável no painel
+
+[vars]
+ENVIRONMENT = "development"
+AUTH_MODE = "dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ministracoes-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# ===== Homologação =====
+[env.homolog]
+name = "pre-inscricao-ministracoes-homolog"
+workers_dev = true
+[env.homolog.triggers]
+crons = ["17 * * * *"]
+[env.homolog.vars]
+ENVIRONMENT = "homolog"
+AUTH_MODE = "access"
+ACCESS_TEAM_DOMAIN = "" # preencher: <time>.cloudflareaccess.com
+ACCESS_AUD = ""         # preencher: AUD da aplicação Access
+TURNSTILE_SITE_KEY = "" # preencher
+CELULA_IN_SPREADSHEET_ID = "" # preencher
+BOOTSTRAP_ADMIN_EMAILS = ""   # preencher
+[[env.homolog.d1_databases]]
+binding = "DB"
+database_name = "ministracoes-db-homolog"
+database_id = "ffb34acb-723a-4bb2-8887-cbd82c07e123"
+migrations_dir = "migrations"
+
+# ===== Produção =====
+[env.production]
+name = "pre-inscricao-ministracoes"
+workers_dev = false
+[env.production.triggers]
+crons = ["17 * * * *"]
+[env.production.vars]
+ENVIRONMENT = "production"
+AUTH_MODE = "access"
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
+TURNSTILE_SITE_KEY = ""
+CELULA_IN_SPREADSHEET_ID = ""
+BOOTSTRAP_ADMIN_EMAILS = ""
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ministracoes-db-prod"
+database_id = "REPLACE_WITH_PROD_D1_ID"
+migrations_dir = "migrations"

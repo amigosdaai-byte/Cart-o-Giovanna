@@ -1,0 +1,35 @@
+{
+  "name": "pre-inscricao-ministracoes",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply ministracoes-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply ministracoes-db --remote --env homolog",
+    "deploy:homolog": "npm run build && wrangler deploy --env homolog",
+    "deploy:production": "npm run build && wrangler deploy --env production",
+    "gen:secrets": "node scripts/gen-secrets.mjs",
+    "backup:homolog": "bash scripts/backup.sh homolog",
+    "backup:production": "bash scripts/backup.sh production",
+    "test:restore": "bash scripts/restore-test.sh"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.40.0"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.0"
+  }
+}
